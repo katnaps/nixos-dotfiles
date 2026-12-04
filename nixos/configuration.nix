@@ -15,6 +15,8 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  # Shows the number of latest generations in boot menu.
+  boot.loader.systemd-boot.configurationLimit = 10;
 
   nix.optimise.automatic = true;
 
@@ -32,8 +34,6 @@
     options = "--delete-older-than 7d";
     persistent = true;
   };
-
-  boot.loader.systemd-boot.configurationLimit = 10;
 
   networking.hostName = "nixos-fruit"; # Define your hostname.
 
