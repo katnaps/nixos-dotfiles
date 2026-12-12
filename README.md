@@ -36,3 +36,10 @@ run the following command
 # sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos-fruit
 ```
 `nixos-rebuild switch` flag will build and activate the new configuration, and make it the boot default.
+
+
+### Clearing old boot generations in boot-menu
+Use the following command to clear old boot generations from boot-menu
+```
+# sudo nix-collect-garbage -d
+```
