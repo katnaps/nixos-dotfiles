@@ -18,6 +18,9 @@
   # Shows the number of latest generations in boot menu.
   boot.loader.systemd-boot.configurationLimit = 10;
 
+  # Disable nix-channel (legacy, unused — this system uses flakes)
+  nix.channel.enable = false;
+
   nix.optimise.automatic = true;
 
   nix.settings = {
