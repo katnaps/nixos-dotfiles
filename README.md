@@ -19,7 +19,7 @@ Copy `hardware-configuration.nix` by running this command
 ```
 # cp -v /etc/nixos/hardware-configuration.nix ~/nixos-dotfiles/nixos/
 ```
-### Creating flake.lock
+### Create/Update flake.lock
 You will need create the flake.lock from flake.nix
 Run the following command
 ```
