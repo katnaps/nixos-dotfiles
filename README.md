@@ -22,7 +22,7 @@ Copy `hardware-configuration.nix` by running this command
 ```
 # cp -v /etc/nixos/hardware-configuration.nix ~/nixos-dotfiles/nixos/
 ```
-### Creating flake.lock
+### Create/Update flake.lock
 You will need create the flake.lock from flake.nix
 Run the following command
 ```
@@ -32,5 +32,17 @@ Run the following command
 To install from this flake<br/>
 run the following command
 ```
+# sudo nixos-rebuild boot --flake ~/nixos-dotfiles#nixos-fruit
+```
+`nixos-rebuild boot` flag will build the new configuration and make it the boot default (as with `nixos-rebuild switch`), but do not activate it. That is, the system continues to run the previous configuration until the next reboot.
+```
 # sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos-fruit
+```
+`nixos-rebuild switch` flag will build and activate the new configuration, and make it the boot default.
+
+
+### Clearing old boot generations in boot-menu
+Use the following command to clear old boot generations from boot-menu
+```
+# sudo nix-collect-garbage -d
 ```
